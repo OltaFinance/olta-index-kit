@@ -1,0 +1,20 @@
+{
+  "ticker": "EXMPL3",
+  "name": "Example Basket 3 (synthetic)",
+  "status": "preview",
+  "asOf": "2026-11-01",
+  "baseLevel": 1000,
+  "methodology": {
+    "weighting": "equal weight",
+    "assetCap": 0.35,
+    "rebalanceRule": "rebalance when any weight drifts more than 5 percentage points from target",
+    "pricing": "median of independent oracle sources, fail closed below 95% coverage",
+    "documentUrl": "https://oltafinance.gitbook.io/oltafinance"
+  },
+  "constituents": [
+    { "symbol": "AAA", "weight": 0.3334 },
+    { "symbol": "BBB", "weight": 0.3333 },
+    { "symbol": "CCC", "weight": 0.3333 }
+  ],
+  "notes": ["Synthetic example. It does not describe any OLTA index."]
+}

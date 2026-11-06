@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+.secret*
+keypair*.json
+*-keypair.json
+_out/
+coverage/
+.DS_Store

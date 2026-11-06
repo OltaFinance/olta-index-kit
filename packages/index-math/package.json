@@ -1,0 +1,12 @@
+{
+  "name": "@olta/index-math",
+  "version": "0.1.0",
+  "description": "Divisor-based index levels, multi-asset net asset value, median of price sources, Ledoit-Wolf shrinkage and Hierarchical Risk Parity. Pure JavaScript, zero dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "files": ["src"]
+}

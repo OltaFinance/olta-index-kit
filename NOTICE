@@ -1,0 +1,14 @@
+olta-index-kit
+Copyright 2026 The OLTA project authors
+
+This product includes software developed by the OLTA project authors.
+
+The Ledoit-Wolf shrinkage implements the method of Ledoit and Wolf (2003),
+"Honey, I Shrunk the Sample Covariance Matrix", Journal of Portfolio
+Management 30(4). The Hierarchical Risk Parity implementation follows
+Lopez de Prado (2016), "Building Diversified Portfolios that Outperform Out
+of Sample", Journal of Portfolio Management 42(4).
+
+"OLTA" and the names of OLTA indices are trademarks of the OLTA project and
+are not licensed under the Apache License 2.0 (see Section 6 of the
+licence and TRADEMARKS.md).

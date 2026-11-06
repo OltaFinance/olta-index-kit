@@ -1,0 +1,127 @@
+{
+  "network": "stellar-testnet",
+  "executed_at": "2026-10-25T23:22:50.269Z",
+  "test_account": "GBRWSGBCL5CCIU7MBR3V4SPL6DOL4FYOPKL6JXB7RNJDDDL7OWMZ76KE",
+  "vault": "CDQMH3PMJ3CVIA3QBEJCABDUXXCY7NEGEOUMUR6WGWED6ZRVOPVS2BAU",
+  "vault_name": "Basket prototype",
+  "vault_symbol": "BSKT",
+  "defindex_factory": "CDSCWE4GLNBYYTES2OCYDFQA2LLY4RBIAX6ZI32VSUXD7GO6HRPO4A32",
+  "soroswap_router": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+  "assets": {
+    "XLM": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "USDC": "CB3TLW74NBIOT3BUWOZ3TUM6RFDF6A4GVIRUQRQZABG5KPOUL4JJOV2F",
+    "EURC": "CBQDUWBOHS7P4TZIJ3KUPUZQOWMKJC6CQPPFEONSV3BH4X27YVEXWNOT"
+  },
+  "plan": {
+    "deposit": {
+      "XLM": "30000000000",
+      "USDC": "3000000000",
+      "EURC": "3000000000"
+    },
+    "rebalance": {
+      "from": "XLM",
+      "to": "USDC",
+      "amount_in": "5000000000",
+      "slippage_bps": "100"
+    }
+  },
+  "transactions": [
+    {
+      "step": "swap XLM to test USDC",
+      "hash": "31b4521102da65869cf2f78ca849f316023da9516baa20a192d6ab9837531aec",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/31b4521102da65869cf2f78ca849f316023da9516baa20a192d6ab9837531aec"
+    },
+    {
+      "step": "swap XLM to test EURC",
+      "hash": "aa073a87e719ff96e9fe73be9a454aa4463b630cc4c8811e914bf4fa6daf426d",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/aa073a87e719ff96e9fe73be9a454aa4463b630cc4c8811e914bf4fa6daf426d"
+    },
+    {
+      "step": "create vault with initial deposit",
+      "hash": "072ee4f9bfae19c597986097b176ddd7ea2d9ca2153f12b1263e7d9963114ac8",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/072ee4f9bfae19c597986097b176ddd7ea2d9ca2153f12b1263e7d9963114ac8"
+    },
+    {
+      "step": "rebalance (SwapExactIn, vault to Soroswap pair)",
+      "hash": "fb8faa28576eb6418e216e33b151552bb17662ff5cccbc0d226c69a5b00655c2",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fb8faa28576eb6418e216e33b151552bb17662ff5cccbc0d226c69a5b00655c2"
+    },
+    {
+      "step": "withdraw 10% of shares",
+      "hash": "0f8e052fad5c9ecda4c1022518961033e2e82e1273fcbc096b109a9d25001c6b",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0f8e052fad5c9ecda4c1022518961033e2e82e1273fcbc096b109a9d25001c6b"
+    }
+  ],
+  "before_rebalance": {
+    "rows": [
+      {
+        "asset": "XLM",
+        "quantity": "30000000000",
+        "idle": "30000000000",
+        "price_in_test_usdc": 0.1677571,
+        "value_in_test_usdc": 503.2713,
+        "weight": 0.5117962439742165
+      },
+      {
+        "asset": "USDC",
+        "quantity": "3000000000",
+        "idle": "3000000000",
+        "price_in_test_usdc": 1,
+        "value_in_test_usdc": 300,
+        "weight": 0.3050817187315568
+      },
+      {
+        "asset": "EURC",
+        "quantity": "3000000000",
+        "idle": "3000000000",
+        "price_in_test_usdc": 0.6002393,
+        "value_in_test_usdc": 180.07179000000002,
+        "weight": 0.18312203729422658
+      }
+    ],
+    "total_in_test_usdc": 983.3430900000001,
+    "shares": "36000000000",
+    "value_per_share_in_test_usdc": 0.27315085833333336
+  },
+  "after_rebalance": {
+    "rows": [
+      {
+        "asset": "XLM",
+        "quantity": "25000000000",
+        "idle": "25000000000",
+        "price_in_test_usdc": 0.1669939,
+        "value_in_test_usdc": 417.48475,
+        "weight": 0.425464444490219
+      },
+      {
+        "asset": "USDC",
+        "quantity": "3836882042",
+        "idle": "3836882042",
+        "price_in_test_usdc": 1,
+        "value_in_test_usdc": 383.6882042,
+        "weight": 0.3910219203393721
+      },
+      {
+        "asset": "EURC",
+        "quantity": "3000000000",
+        "idle": "3000000000",
+        "price_in_test_usdc": 0.6002393,
+        "value_in_test_usdc": 180.07179000000002,
+        "weight": 0.18351363517040892
+      }
+    ],
+    "total_in_test_usdc": 981.2447442,
+    "shares": "36000000000",
+    "value_per_share_in_test_usdc": 0.2725679845
+  },
+  "withdrawal": [
+    "2499999930",
+    "383688193",
+    "299999991"
+  ],
+  "notes": [
+    "Disposable test key. No secret key is part of this repository.",
+    "Test tokens (Soroswap testnet USDC and EURC) are valued here at test pair prices, which have no market meaning.",
+    "The Stellar testnet is reset on 2026-12-16. After that date these hashes no longer resolve; the run is replayed and a new proof file is added."
+  ]
+}

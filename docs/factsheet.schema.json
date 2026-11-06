@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OltaFinance/olta-index-kit/docs/factsheet.schema.json",
+  "title": "Index factsheet",
+  "description": "Structure of an index factsheet: identity, rules and composition. Performance figures are deliberately out of scope.",
+  "type": "object",
+  "required": ["ticker", "name", "status", "asOf", "methodology", "constituents"],
+  "properties": {
+    "ticker": { "type": "string", "pattern": "^[A-Z0-9]{3,8}$" },
+    "name": { "type": "string" },
+    "status": { "type": "string", "enum": ["preview", "under-study", "retired"] },
+    "asOf": { "type": "string", "format": "date" },
+    "baseLevel": { "type": "number", "exclusiveMinimum": 0 },
+    "methodology": {
+      "type": "object",
+      "required": ["weighting", "rebalanceRule"],
+      "properties": {
+        "weighting": { "type": "string" },
+        "assetCap": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rebalanceRule": { "type": "string" },
+        "pricing": { "type": "string" },
+        "documentUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "constituents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["symbol", "weight"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "network": { "type": "string" },
+          "contract": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

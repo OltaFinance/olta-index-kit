@@ -1,0 +1,12 @@
+{
+  "name": "@olta/stellar-readers",
+  "version": "0.1.0",
+  "description": "Read-only helpers for Stellar Soroban: SEP-40 price oracles (Reflector, RedStone) and DeFindex multi-asset vault state. Simulation only, never signs.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@stellar/stellar-sdk": "17.3.0" },
+  "files": ["src"]
+}
