@@ -12,4 +12,4 @@ A three-asset basket vault (XLM, test USDC, test EURC) created through the DeFin
 
 Full record: [`run-2026-10-25.json`](run-2026-10-25.json). Check it: `node verify.mjs`.
 
-The run used a disposable test key holding every vault role and a single depositor. See `KNOWN-ISSUES.md` at the root for the limits. The Stellar testnet is reset on 16 December 2026; a replayed run will be added here after that date.
+The run used a disposable test key holding every vault role and a single depositor. See `KNOWN-ISSUES.md` at the root for the limits. The Stellar testnet is reset from time to time; a replayed run will be added here after a reset.

@@ -21,7 +21,7 @@ cd packages/index-math && npm test
 node proofs/stellar-testnet-2026-10/verify.mjs
 ```
 
-The second command queries the public Stellar testnet and checks that each transaction of the archived run exists and succeeded. The Stellar testnet is reset on 16 December 2026; after that date the archived hashes stop resolving and a replayed run is added next to them.
+The second command queries the public Stellar testnet and checks that each transaction of the archived run exists and succeeded. The Stellar testnet is reset from time to time. If the archived hashes stop resolving after a reset, a replayed run is added next to them.
 
 ## Methodology
 

@@ -10,7 +10,7 @@ Written by the OLTA team. Kept up to date with each release.
 - The vault swaps only between its own assets, through a direct Soroswap pair. Deeper liquidity on other Stellar venues is out of reach of the native rebalance.
 - The vault reads no price oracle. Net asset value is computed offchain from the holdings and oracle prices.
 - Test tokens have no market value. Test pair prices have no market meaning.
-- The Stellar testnet is reset on 16 December 2026. The archived transaction hashes stop resolving after that date.
+- The Stellar testnet is reset from time to time. The archived transaction hashes stop resolving after a reset.
 
 ## packages/index-math
 
