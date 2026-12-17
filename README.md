@@ -1,15 +1,40 @@
-# olta-index-kit
+# OLTA index kit
 
-Open building blocks behind OLTA, a platform of rules-based crypto indices priced at net asset value. OLTA is in public preview: positions in the app are simulated and nothing settles onchain yet.
+OLTA builds crypto index baskets. One position gives you a diversified slice of the market, managed for you and rebalanced on schedule by a proprietary engine, then reviewed by the OLTA Team.
 
-This repository holds the parts we can share in the open:
+This kit is the open part of OLTA: the index arithmetic, the readers we use onchain and proofs anyone can check. It starts with Stellar, the first chain we build on.
+
+OLTA is in public preview. The app is a testnet version: positions are simulated and onchain settlement is planned for mainnet.
+
+## How an OLTA basket works
+
+1. **Screening.** Assets are screened before they enter a basket.
+2. **Weighting.** Each basket has its own weighting method, from fixed transparent weights to capped market value or risk-based weights.
+3. **Pricing.** Every asset is priced as the median of independent sources, with guards against stale or outlying quotes.
+4. **Net asset value.** The basket is valued from its holdings. The index level moves with prices only, through a divisor adjusted at each rebalance.
+5. **Rebalancing.** Baskets are rebalanced on schedule and reviewed by the OLTA Team.
+
+The full methodology is in the OLTA docs: https://oltafinance.gitbook.io/oltafinance
+
+## What is in this kit
+
+### Common building blocks
 
 | Folder | What it is | Status |
 |---|---|---|
 | [`packages/index-math`](packages/index-math) | Divisor-based index levels, multi-asset net asset value, median of price sources with staleness and deviation guards, Ledoit-Wolf covariance shrinkage, Hierarchical Risk Parity, descriptive statistics. Pure JavaScript, zero dependencies, tested. | v0.1.0 |
-| [`packages/stellar-readers`](packages/stellar-readers) | Read-only helpers for Stellar Soroban: SEP-40 price oracles (Reflector, RedStone) and the state of a DeFindex vault with any number of assets. Simulation only, never signs. | v0.1.0 |
-| [`proofs/stellar-testnet-2026-10`](proofs/stellar-testnet-2026-10) | A three-asset basket vault built on DeFindex and run on Stellar testnet: creation with an initial deposit, one rebalance through a Soroswap pair, a 10% withdrawal. Every transaction hash is listed and can be checked with one command. | archived run, see the note on the testnet reset |
 | [`docs`](docs) | Architecture overview and a JSON schema for index factsheets, with a synthetic example. | v0.1.0 |
+
+### Stellar, the first chain
+
+| Folder | What it is | Status |
+|---|---|---|
+| [`packages/stellar-readers`](packages/stellar-readers) | Read-only helpers for Stellar Soroban: SEP-40 price oracles (Reflector, RedStone) and the state of a DeFindex vault with any number of assets. Simulation only, never signs. | v0.1.0 |
+| [`proofs/stellar-testnet-2026-10`](proofs/stellar-testnet-2026-10) | A three-asset basket vault built on DeFindex and run on Stellar testnet: creation with an initial deposit, one rebalance through a Soroswap pair, a 10% withdrawal. Every transaction hash is listed and can be checked with one command. | archived run |
+
+### More chains
+
+A chain gets its own readers and proofs here once its code has run on a public testnet and been checked.
 
 ## Quick start
 
@@ -23,17 +48,20 @@ node proofs/stellar-testnet-2026-10/verify.mjs
 
 The second command queries the public Stellar testnet and checks that each transaction of the archived run exists and succeeded. The Stellar testnet is reset from time to time. If the archived hashes stop resolving after a reset, a replayed run is added next to them.
 
-## Methodology
+## What stays private
 
-The index methodology (selection filters, weighting caps, rebalancing rules, divisor method) is published in the OLTA documentation: https://oltafinance.gitbook.io/oltafinance. This repository implements the arithmetic of that methodology. The index catalogue, its constituents and its live parameters stay in the OLTA application.
-
-## What is not here
-
-The production index catalogue, the weighting engine, the risk controls and the application are proprietary and stay private. So do smart contracts that have not been audited.
+The index catalogue, the weighting engine, the risk controls and the app are proprietary. So are smart contracts that have not been audited. This kit implements the arithmetic of the methodology. Constituents and current parameters are kept in the app.
 
 ## How this code was written
 
-Parts of this code and its documentation were written with the help of an AI coding assistant, then reviewed, tested and released by the OLTA team. Contributors are asked to say in their pull request when they used such tools (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+Parts of this code and its documentation were written with the help of an AI coding assistant, then reviewed, tested and released by the OLTA Team. Contributors are asked to say in their pull request when they used such tools (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Links
+
+- Website: https://olta.finance
+- App, testnet version: https://app.olta.finance
+- Docs: https://oltafinance.gitbook.io/oltafinance
+- Contact: business@olta.finance
 
 ## Licence
 
