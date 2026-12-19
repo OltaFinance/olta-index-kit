@@ -1,6 +1,6 @@
 # Security
 
-Please report vulnerabilities privately to **security@olta.finance**. Do not open a public issue.
+Please report vulnerabilities privately to **business@olta.finance**, with "Security" in the subject. Do not open a public issue.
 
 Include a description, the affected file or package, steps to reproduce and the impact you expect. We acknowledge reports within five working days.
 
