@@ -30,6 +30,7 @@ The full methodology is in the OLTA docs: https://oltafinance.gitbook.io/oltafin
 | Folder | What it is | Status |
 |---|---|---|
 | [`packages/stellar-readers`](packages/stellar-readers) | Read-only helpers for Stellar Soroban: SEP-40 price oracles (Reflector, RedStone) and the state of a DeFindex vault with any number of assets. Simulation only, never signs. | v0.1.0 |
+| [olta-stellar-contracts](https://github.com/OltaFinance/olta-stellar-contracts) | Soroban contracts around DeFindex vaults: a median of two oracles, a one-payment purchase of several vaults and a guard on rebalancing. Testnet only, unaudited. Separate repository. | v0.1.0 |
 | [`proofs/stellar-testnet-2026-10`](proofs/stellar-testnet-2026-10) | A three-asset basket vault built on DeFindex and run on Stellar testnet: creation with an initial deposit, one rebalance through a Soroswap pair, a 10% withdrawal. Every transaction hash is listed and can be checked with one command. | archived run |
 
 ### More chains
@@ -50,7 +51,7 @@ The second command queries the public Stellar testnet and checks that each trans
 
 ## What stays private
 
-The index catalogue, the weighting engine, the risk controls and the app are proprietary. So are smart contracts that have not been audited. This kit implements the arithmetic of the methodology. Constituents and current parameters are kept in the app.
+The index catalogue, the weighting engine, the risk controls and the app are proprietary. This kit implements the arithmetic of the methodology. Constituents and current parameters are kept in the app.
 
 ## How this code was written
 
