@@ -55,7 +55,7 @@ The index catalogue, the weighting engine, the risk controls and the app are pro
 
 ## How this code was written
 
-Parts of this code and its documentation were written with the help of an AI coding assistant, then reviewed, tested and released by the OLTA Team. Contributors are asked to say in their pull request when they used such tools (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+AI coding agents wrote this code and its documentation under the founder's direction. The OLTA Team tests and releases it. The code has had no independent review and no audit yet. Contributors are asked to say in their pull request when they used such tools (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Links
 
